@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receitas — Casa do Camarão</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" href="../images/links/favicon.ico" sizes="any">
+<link rel="icon" href="../images/links/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../images/links/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #1c1c1c; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #1c1c1c; font-family: 'Space Grotesk', sans-serif; color: #f2f2f0; -webkit-text-size-adjust: 100%; }
+  a { color: #2699A6; text-decoration: none; }
+  ::selection { background: #C7092B; color: #fff; }
+  [hidden] { display: none !important; }
+  main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 20px 56px; }
+
+  .topo { border-bottom: 1px solid #2e2e2e; }
+  .topo-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marca { display: flex; align-items: center; gap: 10px; color: #f2f2f0; }
+  .marca img { width: 36px; height: 36px; object-fit: cover; }
+  .marca span { font-size: 15px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .topo-link { color: #a3a3a3; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .kicker { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #ff6b6b; }
+  h1 { margin: 10px 0 12px; font-size: clamp(28px, 7vw, 44px); line-height: 1.05; letter-spacing: -0.5px; text-transform: uppercase; text-wrap: balance; }
+  .lead { margin: 0; font-size: 16px; line-height: 1.6; color: #a3a3a3; }
+
+  /* Cadastro */
+  .cadastro { max-width: 460px; margin: 8px auto 0; }
+  .form { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .campos-nome { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 380px) { .campos-nome { grid-template-columns: 1fr; } }
+  .campo { display: flex; flex-direction: column; gap: 7px; }
+  .campo label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #d8d8d8; }
+  .campo input { width: 100%; font: inherit; font-size: 16px; color: #f2f2f0; background: #202020; border: 1.5px solid #3d3d3d; padding: 13px 14px; border-radius: 0; -webkit-appearance: none; appearance: none; }
+  .campo input:focus { outline: none; border-color: #2699A6; }
+  .campo input[aria-invalid="true"] { border-color: #ff6b6b; }
+  .erro { min-height: 0; font-size: 13px; color: #ff6b6b; }
+  .erro:empty { display: none; }
+  .aceite { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #d8d8d8; cursor: pointer; }
+  .aceite input { flex-shrink: 0; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #25D366; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #fff; background: #C7092B; border: none; padding: 16px 24px; cursor: pointer; }
+  .btn:hover { background: #a30722; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .privacidade { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: #8a8a8a; }
+  .privacidade a { color: #25D366; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Lista */
+  .filtros { display: flex; gap: 8px; overflow-x: auto; margin: 26px -20px 22px; padding: 0 20px 4px; scrollbar-width: none; }
+  .filtros::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #d8d8d8; background: transparent; border: 1.5px solid #3d3d3d; padding: 9px 15px; cursor: pointer; }
+  .chip[aria-pressed="true"] { color: #fff; background: #C7092B; border-color: #C7092B; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  @media (max-width: 520px) { .grade { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+  .card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #262626; color: #fff; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .card:hover img { transform: scale(1.05); }
+  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 75%); }
+  .card-sem-foto { background: radial-gradient(circle at 50% 30%, #3d0a12 0%, #202020 70%); }
+  .card-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .tag { align-self: flex-start; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #ff6b6b; }
+  .card-titulo { font-size: 16px; line-height: 1.15; text-transform: uppercase; }
+  @media (max-width: 520px) { .card-titulo { font-size: 13px; } .card-body { padding: 10px; } }
+  .vazio { margin-top: 28px; padding: 40px 24px; text-align: center; background: #202020; border: 1px solid #2e2e2e; color: #a3a3a3; line-height: 1.6; }
+  .vazio strong { display: block; margin-bottom: 6px; font-size: 18px; text-transform: uppercase; color: #f2f2f0; }
+
+  /* Receita */
+  .voltar { display: inline-flex; align-items: center; gap: 8px; color: #8a8a8a; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  .receita { margin-top: 18px; background: #202020; border: 1px solid #2e2e2e; padding: 32px 24px 40px; }
+  .receita h1 { margin-top: 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 24px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: #a3a3a3; }
+  .meta b { color: #f2f2f0; font-weight: 600; }
+  .receita-layout { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 760px) { .receita-layout { grid-template-columns: 1fr; gap: 32px; } }
+  .midia { position: relative; overflow: hidden; background: #000; }
+  .midia video, .midia img { display: block; width: 100%; }
+  .midia video { aspect-ratio: 9 / 16; object-fit: contain; }
+  .midia img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; align-items: start; }
+  .colunas h2 { margin: 0 0 20px; font-size: 17px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .ingredientes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 13px; }
+  .ingredientes li { display: flex; gap: 13px; align-items: baseline; font-size: 16px; line-height: 1.5; color: #e5e5e5; }
+  .ingredientes li::before { content: ""; width: 7px; height: 7px; background: #C7092B; flex-shrink: 0; transform: translateY(-3px); }
+  .passos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px; }
+  .passos li { display: flex; gap: 18px; align-items: flex-start; }
+  .passo-num { flex-shrink: 0; width: 40px; font-size: 28px; line-height: 1; color: #2699A6; }
+  .passo-texto { padding-top: 4px; font-size: 16px; line-height: 1.7; color: #e5e5e5; }
+  .comprar { margin-top: 36px; padding-top: 28px; border-top: 1px solid #2e2e2e; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-whats { background: #1DA851; }
+  .btn-whats:hover { background: #178a43; }
+  .btn-contorno { background: transparent; border: 1.5px solid #C7092B; color: #ff6b6b; padding: 14.5px 22px; }
+  .btn-contorno:hover { background: rgba(199,9,43,0.12); }
+
+  .rodape { border-top: 1px solid #2e2e2e; padding: 22px 20px 28px; text-align: center; font-size: 12px; line-height: 1.7; color: #7d7d7d; }
+  .rodape a { color: #a3a3a3; }
+</style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="marca" href="../">
+        <img src="../images/links/logo.png" alt="">
+        <span>Casa do Camarão</span>
+      </a>
+      <a class="topo-link" href="../">Ir para o site</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Cadastro: aparece só na primeira visita deste celular -->
+    <section id="tela-cadastro" class="cadastro" hidden>
+      <span class="kicker">Exclusivo para clientes</span>
+      <h1>Receitas da Casa do Camarão</h1>
+      <p class="lead">Deixe seu nome e telefone para liberar as receitas. É rapidinho e só pedimos uma vez.</p>
+
+      <form id="form-cadastro" class="form" novalidate>
+        <div class="campos-nome">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40" required aria-describedby="erro-nome">
+            <span class="erro" id="erro-nome"></span>
+          </div>
+          <div class="campo">
+            <label for="sobrenome">Sobrenome</label>
+            <input id="sobrenome" name="sobrenome" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required aria-describedby="erro-sobrenome">
+            <span class="erro" id="erro-sobrenome"></span>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone com DDD (WhatsApp)</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(92) 99999-9999" maxlength="16" required aria-describedby="erro-telefone">
+          <span class="erro" id="erro-telefone"></span>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="aceite">
+          <input id="aceita" name="aceita" type="checkbox">
+          <span>Quero receber novidades e ofertas da Casa do Camarão pelo WhatsApp.</span>
+        </label>
+        <button class="btn" type="submit" id="btn-cadastro">Ver receitas</button>
+        <p class="privacidade">
+          Seu nome e telefone ficam guardados só com a Casa do Camarão, para termos seu contato como cliente.
+          Só enviamos mensagens se você marcar a opção acima. Não compartilhamos seus dados com ninguém.
+          Para apagar seus dados a qualquer momento, é só pedir pelo nosso
+          <a href="https://wa.me/5592981990444?text=Ol%C3%A1!%20Quero%20apagar%20meus%20dados%20do%20cadastro%20de%20receitas." target="_blank" rel="noopener">WhatsApp</a>.
+        </p>
+      </form>
+    </section>
+
+    <!-- 2. Lista de receitas, com filtro por produto -->
+    <section id="tela-lista" hidden>
+      <span class="kicker" id="saudacao">Receitas</span>
+      <h1>Receitas da Casa do Camarão</h1>
+      <p class="lead">Escolha o produto e veja o passo a passo.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por produto"></div>
+      <div class="grade" id="grade"></div>
+      <div class="vazio" id="vazio" hidden>
+        <strong>Receitas chegando!</strong>
+        Estamos preparando as receitas. Volte em breve e escaneie o QR code de novo na loja.
+      </div>
+    </section>
+
+    <!-- 3. Uma receita -->
+    <section id="tela-receita" hidden>
+      <a class="voltar" href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        Todas as receitas
+      </a>
+      <article class="receita" id="receita"></article>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    © Casa do Camarão · Boulevard &amp; Morada do Sol<br>
+    <a href="https://wa.me/5592981990444" target="_blank" rel="noopener">WhatsApp (92) 98199-0444</a>
+  </footer>
+
+<script src="receitas.js"></script>
+<script>
+(function () {
+  // URL do App da Web da planilha (Google Apps Script). Termina em /exec.
+  // Veja planilha/COMO-CONFIGURAR.md.
+  var PLANILHA_URL = '';
+
+  var WHATSAPP = '5592981990444';
+  var CATALOGO = 'https://www.invictaerp.com.br/casa_do_camarao/';
+  var GOATCOUNTER = 'https://casadocamarao.goatcounter.com/count';
+  var CHAVE_CLIENTE = 'cc-receitas-cliente';
+  var CHAVE_PENDENTE = 'cc-receitas-pendente';
+
+  var RECEITAS = (window.RECEITAS || []).filter(function (r) { return r && r.id && r.titulo; });
+  var PRODUTOS = window.PRODUTOS || {};
+
+  var telaCadastro = document.getElementById('tela-cadastro');
+  var telaLista = document.getElementById('tela-lista');
+  var telaReceita = document.getElementById('tela-receita');
+  var filtroAtual = 'todas';
+
+  // ---------- utilidades ----------
+  function evento(nome) {
+    try { new Image().src = GOATCOUNTER + '?p=' + encodeURIComponent(nome) + '&e=true'; } catch (e) {}
+  }
+  function ler(chave) {
+    try { return JSON.parse(localStorage.getItem(chave)); } catch (e) { return null; }
+  }
+  function gravar(chave, valor) {
+    try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
+  }
+  function apagar(chave) {
+    try { localStorage.removeItem(chave); } catch (e) {}
+  }
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'texto') n.textContent = attrs[k];
+      else if (k === 'classe') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (filhos || []).forEach(function (f) { if (f) n.appendChild(f); });
+    return n;
+  }
+  function produtosDe(r) { return [].concat(r.produto || []); }
+  function nomeProduto(chave) {
+    return PRODUTOS[chave] || (chave.charAt(0).toUpperCase() + chave.slice(1));
+  }
+  function mostrar(tela) {
+    [telaCadastro, telaLista, telaReceita].forEach(function (t) { t.hidden = t !== tela; });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- QR code: conta a leitura e limpa o endereço ----------
+  if (/[?&]qr(=|&|$)/.test(location.search)) {
+    evento('receitas-qr');
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  }
+
+  // ---------- envio para a planilha ----------
+  function enviar(dados) {
+    if (!PLANILHA_URL) return Promise.reject(new Error('Planilha não configurada'));
+    return fetch(PLANILHA_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(dados) });
+  }
+  // Se um envio anterior falhou (sem internet, por exemplo), tenta de novo.
+  var pendente = ler(CHAVE_PENDENTE);
+  if (pendente && PLANILHA_URL) {
+    enviar(pendente).then(function () { apagar(CHAVE_PENDENTE); }, function () {});
+  }
+
+  // ---------- formulário ----------
+  var form = document.getElementById('form-cadastro');
+  var campoTel = document.getElementById('telefone');
+
+  function soDigitos(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+  function mascaraTelefone(d) {
+    if (!d) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function telefoneValido(d) {
+    return /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(d);
+  }
+  function nomeLimpo(v) {
+    return String(v || '').replace(/\s+/g, ' ').trim();
+  }
+  function nomeValido(v) {
+    return v.length >= 2 && /^[A-Za-zÀ-ÖØ-öø-ÿ' .-]+$/.test(v) && /[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(v);
+  }
+  function marcarErro(id, msg) {
+    var campo = document.getElementById(id);
+    document.getElementById('erro-' + id).textContent = msg || '';
+    campo.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  campoTel.addEventListener('input', function () {
+    campoTel.value = mascaraTelefone(soDigitos(campoTel.value));
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nome = nomeLimpo(form.nome.value);
+    var sobrenome = nomeLimpo(form.sobrenome.value);
+    var tel = soDigitos(campoTel.value);
+    var primeiroErro = null;
+
+    function checar(id, ok, msg) {
+      marcarErro(id, ok ? '' : msg);
+      if (!ok && !primeiroErro) primeiroErro = id;
+    }
+    checar('nome', nomeValido(nome), 'Digite seu nome.');
+    checar('sobrenome', nomeValido(sobrenome), 'Digite seu sobrenome.');
+    checar('telefone', telefoneValido(tel), 'Digite um telefone válido com DDD.');
+    if (primeiroErro) { document.getElementById(primeiroErro).focus(); return; }
+
+    // Campo escondido: só robôs preenchem. Finge que deu certo e não envia.
+    var robo = form.empresa.value !== '';
+
+    var dados = { nome: nome, sobrenome: sobrenome, telefone: tel, aceita: form.aceita.checked ? 'sim' : 'nao' };
+    if (!robo) {
+      enviar(dados).catch(function () { gravar(CHAVE_PENDENTE, dados); });
+      evento('receitas-cadastro');
+      if (form.aceita.checked) evento('receitas-aceita-whatsapp');
+    }
+    gravar(CHAVE_CLIENTE, { nome: nome });
+    rota();
+  });
+
+  // ---------- lista ----------
+  function montarFiltros() {
+    var presentes = {};
+    RECEITAS.forEach(function (r) { produtosDe(r).forEach(function (p) { presentes[p] = true; }); });
+    var ordem = Object.keys(PRODUTOS).filter(function (p) { return presentes[p]; });
+    Object.keys(presentes).forEach(function (p) { if (ordem.indexOf(p) === -1) ordem.push(p); });
+
+    var caixa = document.getElementById('filtros');
+    caixa.innerHTML = '';
+    caixa.hidden = ordem.length < 2;
+    ['todas'].concat(ordem).forEach(function (p) {
+      var b = el('button', { type: 'button', classe: 'chip', 'aria-pressed': String(p === filtroAtual), texto: p === 'todas' ? 'Todas' : nomeProduto(p) });
+      b.addEventListener('click', function () {
+        filtroAtual = p;
+        montarFiltros();
+        montarGrade();
+      });
+      caixa.appendChild(b);
+    });
+  }
+
+  function montarGrade() {
+    var grade = document.getElementById('grade');
+    grade.innerHTML = '';
+    var lista = RECEITAS.filter(function (r) { return filtroAtual === 'todas' || produtosDe(r).indexOf(filtroAtual) !== -1; });
+    document.getElementById('vazio').hidden = RECEITAS.length > 0;
+    lista.forEach(function (r) {
+      var foto = r.foto ? el('img', { src: r.foto, alt: '', loading: 'lazy' }) : null;
+      var card = el('a', { href: '#' + r.id, classe: 'card' + (foto ? '' : ' card-sem-foto') }, [
+        foto,
+        el('div', { classe: 'card-body' }, [
+          el('span', { classe: 'tag', texto: produtosDe(r).map(nomeProduto).join(' · ') }),
+          el('span', { classe: 'card-titulo', texto: r.titulo })
+        ])
+      ]);
+      grade.appendChild(card);
+    });
+  }
+
+  // ---------- receita ----------
+  function montarReceita(r) {
+    var box = document.getElementById('receita');
+    box.innerHTML = '';
+    var produtos = produtosDe(r).map(nomeProduto);
+
+    var meta = el('div', { classe: 'meta' });
+    if (r.tempo) meta.appendChild(el('span', {}, [document.createTextNode('Tempo: '), el('b', { texto: r.tempo })]));
+    if (r.porcoes) meta.appendChild(el('span', {}, [document.createTextNode('Rende: '), el('b', { texto: r.porcoes })]));
+
+    var midia = null;
+    if (r.video) {
+      var video = el('video', { controls: '', playsinline: '', preload: 'metadata' }, [el('source', { src: r.video, type: 'video/mp4' })]);
+      if (r.foto) video.setAttribute('poster', r.foto);
+      midia = el('div', { classe: 'midia' }, [video]);
+    } else if (r.foto) {
+      midia = el('div', { classe: 'midia' }, [el('img', { src: r.foto, alt: r.titulo })]);
+    }
+
+    var ingredientes = el('ul', { classe: 'ingredientes' });
+    (r.ingredientes || []).forEach(function (i) { ingredientes.appendChild(el('li', { texto: i })); });
+    var passos = el('ol', { classe: 'passos' });
+    (r.preparo || []).forEach(function (p, n) {
+      passos.appendChild(el('li', {}, [
+        el('span', { classe: 'passo-num', texto: String(n + 1).padStart(2, '0') }),
+        el('span', { classe: 'passo-texto', texto: p })
+      ]));
+    });
+
+    var colunas = el('div', { classe: 'colunas' }, [
+      el('div', {}, [el('h2', { texto: 'Ingredientes', style: 'color:#ff6b6b' }), ingredientes]),
+      el('div', {}, [el('h2', { texto: 'Modo de preparo', style: 'color:#2699A6' }), passos])
+    ]);
+
+    var msg = 'Olá! Vi a receita "' + r.titulo + '" no site e quero comprar ' + (produtos.join(' e ') || 'os produtos') + '.';
+    var whats = el('a', { classe: 'btn btn-whats', href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener', texto: 'Comprar pelo WhatsApp' });
+    whats.addEventListener('click', function () { evento('receitas-whatsapp/' + r.id); });
+    var catalogo = el('a', { classe: 'btn btn-contorno', href: CATALOGO, target: '_blank', rel: 'noopener', texto: 'Catálogo Digital' });
+    catalogo.addEventListener('click', function () { evento('receitas-catalogo/' + r.id); });
+
+    box.appendChild(el('span', { classe: 'kicker', texto: produtos.join(' · ') }));
+    box.appendChild(el('h1', { texto: r.titulo }));
+    box.appendChild(meta);
+    box.appendChild(midia ? el('div', { classe: 'receita-layout' }, [midia, colunas]) : colunas);
+    box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo]));
+    document.title = r.titulo + ' — Receitas — Casa do Camarão';
+    evento('receitas-ver/' + r.id);
+  }
+
+  // ---------- navegação ----------
+  function rota() {
+    var cliente = ler(CHAVE_CLIENTE);
+    if (!cliente) { mostrar(telaCadastro); return; }
+    document.getElementById('saudacao').textContent = cliente.nome ? 'Olá, ' + cliente.nome.split(' ')[0] + '!' : 'Receitas';
+
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var r = id && RECEITAS.filter(function (x) { return x.id === id; })[0];
+    if (r) {
+      montarReceita(r);
+      mostrar(telaReceita);
+    } else {
+      document.title = 'Receitas — Casa do Camarão';
+      montarFiltros();
+      montarGrade();
+      mostrar(telaLista);
+    }
+  }
+  window.addEventListener('hashchange', rota);
+  rota();
+})();
+</script>
+<script>
+  window.goatcounter = { path: function () { return location.pathname; } };
+</script>
+<script data-goatcounter="https://casadocamarao.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

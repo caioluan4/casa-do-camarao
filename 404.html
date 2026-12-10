@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script>
-  // A seção de receitas foi retirada do site: links antigos vão para a Home.
-  if (/^\/receitas(\/|$)/i.test(location.pathname)) location.replace('/');
+  // Links antigos de receitas (/receitas/nome-da-receita/) vão para a nova página de receitas.
+  if (/^\/receitas\/./i.test(location.pathname)) location.replace('/receitas/');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada — Casa do Camarão</title>
