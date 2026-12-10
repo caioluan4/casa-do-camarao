@@ -330,12 +330,6 @@
   .metric-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #CC0000, #950000); transition: width 0.6s ease; }
   .metric-value { font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #f2f2f0; min-width: 36px; text-align: right; flex-shrink: 0; }
 
-  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-  .recipe-card { background: #202020; border: 1px solid #2e2e2e; padding: 18px; }
-  .recipe-card h4 { margin: 0 0 14px; font-size: 13.5px; font-weight: 600; color: #f2f2f0; line-height: 1.35; min-height: 36px; }
-  .recipe-stat { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; letter-spacing: 0.3px; text-transform: uppercase; color: #999999; padding: 6px 0; border-top: 1px solid #262626; }
-  .recipe-stat:first-of-type { border-top: none; }
-  .recipe-stat b { font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #f2f2f0; text-transform: none; letter-spacing: 0; }
 
   .dash-empty { text-align: center; color: #999999; padding: 40px; display: none; }
 
@@ -408,7 +402,6 @@
     <div class="tabs" id="tabs">
       <button class="tab-btn active" data-tab="site">Site Oficial</button>
       <button class="tab-btn" data-tab="linktree">Linktree</button>
-      <button class="tab-btn" data-tab="receitas">Receitas</button>
     </div>
   </div>
 
@@ -528,65 +521,6 @@
     </div>
   </div>
 
-  <div class="tab-panel" id="panel-receitas" style="display:none;">
-        <div class="period-filter" data-scope="receitas">
-      <button class="period-btn active" data-period="hoje">Hoje</button>
-      <button class="period-btn" data-period="ontem">Ontem</button>
-      <button class="period-btn" data-period="semana">Essa Semana</button>
-      <button class="period-btn" data-period="mes">Esse Mês</button>
-      <button class="period-btn" data-period="total">Total</button>
-      <button type="button" class="advanced-toggle" data-scope="receitas">Avançado</button>
-    </div>
-    <div class="advanced-panel" data-scope="receitas">
-      <div class="advanced-row">
-        <span class="advanced-label">Mês</span>
-        <select class="month-picker" data-scope="receitas"><option value="">Escolher mês…</option></select>
-        <button type="button" class="date-apply month-apply" data-scope="receitas">Aplicar</button>
-      </div>
-      <div class="advanced-row">
-        <span class="advanced-label">Período</span>
-        <span class="date-range">
-          <span class="date-field">
-            <input type="text" class="date-input" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" data-role="start">
-            <span class="date-cal">
-              <svg class="date-cal-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-              <input type="date" class="date-native" data-role="start" tabindex="-1" aria-label="Escolher data inicial no calendário">
-            </span>
-          </span>
-          <span class="date-sep">até</span>
-          <span class="date-field">
-            <input type="text" class="date-input" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" data-role="end">
-            <span class="date-cal">
-              <svg class="date-cal-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-              <input type="date" class="date-native" data-role="end" tabindex="-1" aria-label="Escolher data final no calendário">
-            </span>
-          </span>
-          <button type="button" class="date-apply">Aplicar</button>
-        </span>
-      </div>
-    </div>
-    <div class="visits-block">
-      <span class="visits-num" id="receitas-visits">0</span>
-      <span class="visits-label">visitas na página de receitas</span>
-    </div>
-    <div class="dash-subtitle">Cada receita</div>
-    <div class="recipe-grid" id="recipe-grid"></div>
-
-    <div class="cal-widget" data-scope="receitas">
-      <div class="cal-caption-row">
-        <p class="cal-caption">Visitas por dia nesta página</p>
-        <button type="button" class="cal-range-toggle" data-scope="receitas">Período</button>
-      </div>
-      <div class="cal-header">
-        <button type="button" class="cal-nav" data-dir="-1" aria-label="Mês anterior">‹</button>
-        <span class="cal-month-label"></span>
-        <button type="button" class="cal-nav" data-dir="1" aria-label="Próximo mês">›</button>
-      </div>
-      <div class="cal-weekdays"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
-      <div class="cal-grid"></div>
-    </div>
-  </div>
-
   <div class="dash-empty" id="dash-empty">Estatísticas ainda não disponíveis, volte em breve.</div>
 </div>
 
@@ -611,27 +545,17 @@
     ['lp-clique-cardapio', 'Cardápio Digital'],
     ['lp-clique-whatsapp', 'WhatsApp'],
     ['lp-clique-whatsapp-atacado', 'WhatsApp — Atacado'],
-    ['lp-clique-receitas', 'Ver Todas as Receitas'],
     ['lp-clique-maps-boulevard', 'Maps — Loja Boulevard'],
     ['lp-clique-waze-boulevard', 'Waze — Loja Boulevard'],
     ['lp-clique-maps-morada', 'Maps — Loja Morada do Sol'],
     ['lp-clique-waze-morada', 'Waze — Loja Morada do Sol']
   ];
 
-  var RECEITAS_PAGE = '/receitas';
-  var RECEITAS = [
-    { path: '/receitas/baguete-de-camarao', name: 'Baguete de Camarão' },
-    { path: '/receitas/camarao-internacional', name: 'Camarão Internacional' },
-    { path: '/receitas/cauda-lagosta-mostarda-limao', name: 'Cauda de Lagosta com Molho de Mostarda e Limão' },
-    { path: '/receitas/polvo-panela-pressao', name: 'Polvo na Panela de Pressão' },
-    { path: '/receitas/vieira-grelhada', name: 'Vieira Grelhada' }
-  ];
-
   var MONTH_NAMES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
   var STATS = null;
   var currentTab = 'site';
-  var currentPeriod = { linktree: 'hoje', site: 'hoje', receitas: 'hoje' };
+  var currentPeriod = { linktree: 'hoje', site: 'hoje' };
 
   async function sha256(text) {
     var buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -699,7 +623,7 @@
     input.value = out;
   }
 
-  ['site', 'linktree', 'receitas'].forEach(function (scope) {
+  ['site', 'linktree'].forEach(function (scope) {
     var periodButtons = document.querySelectorAll('.period-filter[data-scope="' + scope + '"] .period-btn');
     var toggle = document.querySelector('.advanced-toggle[data-scope="' + scope + '"]');
     var panel = document.querySelector('.advanced-panel[data-scope="' + scope + '"]');
@@ -913,7 +837,7 @@
     return (p || '').toLowerCase().replace(/^\/+/, '').replace(/\/+$/, '');
   }
 
-  var CAL_PAGE = { site: SITE_PAGE, linktree: LINKTREE_PAGE, receitas: RECEITAS_PAGE };
+  var CAL_PAGE = { site: SITE_PAGE, linktree: LINKTREE_PAGE };
   var calMonth = {};
 
   function getPageDays(pagePath) {
@@ -1115,22 +1039,6 @@
     });
   }
 
-  function renderRecipeGrid(period) {
-    var container = document.getElementById('recipe-grid');
-    container.innerHTML = '';
-    RECEITAS.forEach(function (r) {
-      var visits = findCount(period.pages, r.path);
-      var copies = findCount(period.events, 'copia-receita' + r.path + '/');
-      var card = document.createElement('div');
-      card.className = 'recipe-card';
-      card.innerHTML =
-        '<h4>' + r.name + '</h4>' +
-        '<div class="recipe-stat"><span>Visitas</span><b>' + visits + '</b></div>' +
-        '<div class="recipe-stat"><span>Link copiado</span><b>' + copies + '</b></div>';
-      container.appendChild(card);
-    });
-  }
-
   function renderDashboard() {
     if (!STATS) return;
 
@@ -1144,12 +1052,6 @@
     if (sitePeriod) {
       document.getElementById('site-visits').textContent = findCount(sitePeriod.pages, SITE_PAGE);
       renderMetricList('site-events', SITE_EVENTS, sitePeriod.events);
-    }
-
-    var receitasPeriod = resolvePeriod('receitas');
-    if (receitasPeriod) {
-      document.getElementById('receitas-visits').textContent = findCount(receitasPeriod.pages, RECEITAS_PAGE);
-      renderRecipeGrid(receitasPeriod);
     }
 
     updateSocialBadges();
