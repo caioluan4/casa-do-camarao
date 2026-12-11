@@ -53,12 +53,14 @@
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   /* Lista */
-  .filtros { display: flex; gap: 8px; overflow-x: auto; margin: 26px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+  .filtros { display: flex; gap: 10px; overflow-x: auto; margin: 26px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
   .filtros::-webkit-scrollbar { display: none; }
-  .chip { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #d8d8d8; background: transparent; border: 1.5px solid #3d3d3d; padding: 9px 15px; cursor: pointer; }
-  .chip[aria-pressed="true"] { color: #fff; background: #C7092B; border-color: #C7092B; }
+  .chip { flex-shrink: 0; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 7px; font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #d8d8d8; background: #202020; border: 1.5px solid #2e2e2e; padding: 12px 6px 10px; cursor: pointer; }
+  .chip img { width: 38px; height: 38px; }
+  .chip[aria-pressed="true"] { color: #fff; background: rgba(199,9,43,0.18); border-color: #C7092B; }
   .secao { margin-top: 30px; }
-  .secao-titulo { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #2e2e2e; font-size: 22px; letter-spacing: 0.3px; text-transform: uppercase; color: #f2f2f0; }
+  .secao-titulo { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #2e2e2e; font-size: 22px; letter-spacing: 0.3px; text-transform: uppercase; color: #f2f2f0; }
+  .secao-titulo img { width: 34px; height: 34px; }
   .secao-titulo span { font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #8a8a8a; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   @media (max-width: 520px) { .cards { grid-template-columns: 1fr; gap: 12px; } }
@@ -94,6 +96,26 @@
   .dica { margin-top: 36px; padding: 16px 18px; background: rgba(38,153,166,0.1); border-left: 3px solid #2699A6; font-size: 15px; line-height: 1.6; color: #e5e5e5; }
   .dica b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #2699A6; }
   .autor { margin: 28px 0 0; font-size: 13px; letter-spacing: 0.3px; color: #a3a3a3; }
+  /* Receita com arte do cliente */
+  .receita-ficha { background: transparent; border: none; padding: 0; }
+  .ficha-wrap { max-width: 640px; margin: 0 auto; }
+  .ficha { position: relative; display: block; background: #fff; }
+  .ficha img { display: block; width: 100%; height: auto; }
+  .ficha-zoom { margin: 8px 0 0; text-align: center; font-size: 12px; letter-spacing: 0.5px; color: #8a8a8a; }
+  @media (max-width: 520px) { .ficha { margin: 0 -20px; } }
+  .acoes { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .acoes .btn { padding: 14px 12px; font-size: 13.5px; text-align: center; }
+  .acoes .btn-whats { grid-column: 1 / -1; }
+  .acoes .btn:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .btn-claro { background: transparent; border: 1.5px solid #3d3d3d; color: #f2f2f0; padding: 12.5px 12px; }
+  .btn-claro:hover { background: #262626; }
+  .versao-texto { margin-top: 24px; background: #202020; border: 1px solid #2e2e2e; }
+  .versao-texto summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #f2f2f0; }
+  .versao-texto summary::-webkit-details-marker { display: none; }
+  .versao-texto summary::after { content: "+"; font-size: 22px; line-height: 1; color: #2699A6; }
+  .versao-texto[open] summary::after { content: "−"; }
+  .versao-texto-corpo { padding: 4px 18px 26px; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; align-items: start; }
   .colunas h2 { margin: 0 0 20px; font-size: 17px; letter-spacing: 0.3px; text-transform: uppercase; }
   .ingredientes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 13px; }
@@ -339,7 +361,10 @@
     caixa.innerHTML = '';
     caixa.hidden = ordem.length === 0;
     ['todas'].concat(ordem).forEach(function (p) {
-      var b = el('button', { type: 'button', classe: 'chip', 'aria-pressed': String(p === filtroAtual), texto: p === 'todas' ? 'Todas' : nomeProduto(p) });
+      var b = el('button', { type: 'button', classe: 'chip', 'aria-pressed': String(p === filtroAtual) }, [
+        icone(p),
+        el('span', { texto: p === 'todas' ? 'Todas' : nomeProduto(p) })
+      ]);
       b.addEventListener('click', function () {
         filtroAtual = p;
         montarFiltros();
@@ -347,6 +372,14 @@
       });
       caixa.appendChild(b);
     });
+  }
+
+  // Ícone do produto (pasta icones/, nome = chave do produto). Sem arquivo, não mostra nada.
+  function icone(chave) {
+    if (chave !== 'todas' && !PRODUTOS[chave]) return null;
+    var img = el('img', { src: 'icones/' + chave + '.svg', alt: '', 'aria-hidden': 'true' });
+    img.addEventListener('error', function () { img.remove(); });
+    return img;
   }
 
   // Uma seção por produto (Camarão, Lagosta...), na ordem de PRODUTOS.
@@ -369,6 +402,7 @@
       montarCards(cards, lista);
       grade.appendChild(el('section', { classe: 'secao' }, [
         el('h2', { classe: 'secao-titulo' }, [
+          icone(produto),
           document.createTextNode(nomeProduto(produto)),
           el('span', { texto: lista.length + (lista.length === 1 ? ' receita' : ' receitas') })
         ]),
@@ -451,21 +485,66 @@
     var catalogo = el('a', { classe: 'btn btn-contorno', href: CATALOGO, target: '_blank', rel: 'noopener', texto: 'Catálogo Digital' });
     catalogo.addEventListener('click', function () { evento('receitas-catalogo/' + r.id); });
 
-    box.appendChild(el('span', { classe: 'kicker', texto: produtos.join(' · ') }));
-    box.appendChild(el('h1', { texto: r.titulo }));
-    if (r.descricao) box.appendChild(el('p', { classe: 'descricao', texto: r.descricao }));
-    box.appendChild(meta);
-    if (midia) {
-      box.appendChild(el('div', { classe: 'receita-layout' }, [midia, colunas]));
+    var dica = r.dica ? el('div', { classe: 'dica' }, [el('b', { texto: 'Dica importante' }), document.createTextNode(r.dica)]) : null;
+    var autor = r.autor ? el('p', { classe: 'autor', texto: r.autor }) : null;
+    var descricao = r.descricao ? el('p', { classe: 'descricao', texto: r.descricao }) : null;
+
+    box.className = 'receita' + (r.ficha ? ' receita-ficha' : '');
+
+    if (r.ficha) {
+      // Arte do cliente no topo; tocar abre a imagem inteira (dá para dar zoom).
+      var arte = el('a', { classe: 'ficha', href: r.ficha, target: '_blank', rel: 'noopener', 'aria-label': 'Abrir a receita em tela cheia' }, [
+        el('img', { src: r.ficha, alt: 'Receita de ' + r.titulo + ': ingredientes e modo de preparo' })
+      ]);
+      var dicaZoom = el('p', { classe: 'ficha-zoom', texto: 'Toque na imagem para ampliar' });
+      arte.addEventListener('click', function () { evento('receitas-ampliar/' + r.id); });
+
+      var salvar = el('a', { classe: 'btn btn-claro', href: r.ficha, download: 'Receita ' + r.titulo + ' - Casa do Camarão.jpg', texto: 'Salvar receita' });
+      salvar.addEventListener('click', function () { evento('receitas-salvar/' + r.id); });
+      catalogo.className = 'btn btn-claro';
+      var acoes = el('div', { classe: 'acoes' }, [whats, salvar, catalogo]);
+      prepararCompartilhar(r, acoes, salvar);
+
+      var texto = el('details', { classe: 'versao-texto' }, [
+        el('summary', { texto: 'Ver receita em texto' }),
+        el('div', { classe: 'versao-texto-corpo' }, [descricao, meta, colunas, dica, autor])
+      ]);
+      texto.addEventListener('toggle', function () { if (texto.open) evento('receitas-texto/' + r.id); });
+
+      box.appendChild(el('div', { classe: 'ficha-wrap' }, [el('h1', { classe: 'so-leitor', texto: r.titulo }), arte, dicaZoom, acoes, texto]));
     } else {
-      if (r.foto) box.appendChild(el('div', { classe: 'foto-receita' }, [el('img', { src: r.foto, alt: r.titulo })]));
-      box.appendChild(colunas);
+      box.appendChild(el('span', { classe: 'kicker', texto: produtos.join(' · ') }));
+      box.appendChild(el('h1', { texto: r.titulo }));
+      if (descricao) box.appendChild(descricao);
+      box.appendChild(meta);
+      if (midia) {
+        box.appendChild(el('div', { classe: 'receita-layout' }, [midia, colunas]));
+      } else {
+        if (r.foto) box.appendChild(el('div', { classe: 'foto-receita' }, [el('img', { src: r.foto, alt: r.titulo })]));
+        box.appendChild(colunas);
+      }
+      if (dica) box.appendChild(dica);
+      if (autor) box.appendChild(autor);
+      box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo]));
     }
-    if (r.dica) box.appendChild(el('div', { classe: 'dica' }, [el('b', { texto: 'Dica importante' }), document.createTextNode(r.dica)]));
-    if (r.autor) box.appendChild(el('p', { classe: 'autor', texto: r.autor }));
-    box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo]));
     document.title = r.titulo + ' — Receitas — Casa do Camarão';
     evento('receitas-ver/' + r.id);
+  }
+
+  // "Enviar para alguém": compartilha a arte (WhatsApp etc.) nos celulares que permitem.
+  // A imagem é baixada antes, porque o celular só deixa compartilhar logo após o toque.
+  function prepararCompartilhar(r, acoes, salvar) {
+    if (!navigator.canShare || !window.File || !window.fetch) return;
+    fetch(r.ficha).then(function (res) { return res.blob(); }).then(function (blob) {
+      var arquivo = new File([blob], 'Receita ' + r.titulo + ' - Casa do Camarão.jpg', { type: blob.type || 'image/jpeg' });
+      if (!navigator.canShare({ files: [arquivo] })) return;
+      var enviar = el('button', { type: 'button', classe: 'btn btn-claro', texto: 'Enviar para alguém' });
+      enviar.addEventListener('click', function () {
+        evento('receitas-enviar/' + r.id);
+        navigator.share({ files: [arquivo], title: r.titulo, text: 'Receita de ' + r.titulo + ' — Casa do Camarão' }).catch(function () {});
+      });
+      if (salvar.parentNode === acoes) acoes.insertBefore(enviar, salvar.nextSibling);
+    }).catch(function () {});
   }
 
   // ---------- navegação ----------

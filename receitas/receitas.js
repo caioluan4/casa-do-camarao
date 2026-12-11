@@ -9,7 +9,8 @@
 //   id: 'camarao-alho-e-oleo',              // vira o link da receita: só letras minúsculas, números e hífen
 //   titulo: 'Camarão ao Alho e Óleo',
 //   produto: 'camarao',                      // uma das chaves de PRODUTOS (lá embaixo); várias: ['camarao', 'lula']
-//   foto: 'midia/camarao-alho-e-oleo.jpg',   // opcional
+//   foto: 'midia/camarao-alho-e-oleo.jpg',   // opcional: foto do prato (lista e versão em texto)
+//   ficha: 'midia/camarao-alho-e-oleo-ficha.jpg', // opcional: arte completa da receita, mostrada no topo
 //   video: 'midia/camarao-alho-e-oleo.mp4',  // opcional (vertical, 9:16)
 //   descricao: 'Frase curta abaixo do título', // opcional
 //   tempo: '20 min',                         // opcional
@@ -33,6 +34,7 @@ window.RECEITAS = [
     titulo: 'Camarão Internacional',
     produto: 'camarao',
     foto: 'midia/camarao-internacional.jpg',
+    ficha: 'midia/camarao-internacional-ficha.jpg',
     ingredientes: [
       '1 fio de azeite',
       '1 colher de sopa de manteiga',
@@ -70,6 +72,7 @@ window.RECEITAS = [
     titulo: 'Salpicão de Camarão',
     produto: 'camarao',
     foto: 'midia/salpicao-de-camarao.jpg',
+    ficha: 'midia/salpicao-de-camarao-ficha.jpg',
     porcoes: '2 kg',
     autor: 'Receita da chef Danielle Gomide',
     ingredientes: [
@@ -108,6 +111,7 @@ window.RECEITAS = [
     titulo: 'Vatapá de Camarão',
     produto: 'camarao',
     foto: 'midia/vatapa-de-camarao.jpg',
+    ficha: 'midia/vatapa-de-camarao-ficha.jpg',
     descricao: 'Uma receita simples e sofisticada para qualquer ocasião.',
     ingredientes: [
       '500 g de camarão',
@@ -140,6 +144,7 @@ window.RECEITAS = [
     titulo: 'Pão de Alho com Camarão',
     produto: 'camarao',
     foto: 'midia/pao-de-alho-com-camarao.jpg',
+    ficha: 'midia/pao-de-alho-com-camarao-ficha.jpg',
     descricao: 'Cremoso e irresistível.',
     ingredientes: [
       'Pão tipo baguete',
@@ -165,6 +170,7 @@ window.RECEITAS = [
     titulo: 'Camarão Refogado',
     produto: 'camarao',
     foto: 'midia/camarao-refogado.jpg',
+    ficha: 'midia/camarao-refogado-ficha.jpg',
     ingredientes: [
       'Camarão descongelado',
       'Azeite de oliva',
@@ -185,6 +191,7 @@ window.RECEITAS = [
     titulo: 'Creme de Camarão',
     produto: 'camarao',
     foto: 'midia/creme-de-camarao.jpg',
+    ficha: 'midia/creme-de-camarao-ficha.jpg',
     ingredientes: [
       '1 kg de camarão rosa',
       '1 cebola grande',

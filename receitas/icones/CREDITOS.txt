@@ -1,0 +1,6 @@
+Ícones dos produtos: Noto Emoji, do Google.
+Licença Apache 2.0 — https://github.com/googlefonts/noto-emoji
+Extraídos do pacote @svgmoji/noto (licença MIT).
+
+Para um produto novo, salve o ícone aqui com o mesmo nome da chave do
+produto em receitas.js (ex.: lagosta.svg para a chave "lagosta").
