@@ -38,6 +38,9 @@ function doPost(e) {
       for (var i = 0; i < telefones.length; i++) {
         if (telefones[i][0] === telefone) {
           var linha = i + 2;
+          // Quem já aceitou continua "Sim": o iPhone esquece o cadastro e a pessoa
+          // pode se cadastrar de novo sem marcar a caixa. Para sair, ela pede pelo WhatsApp.
+          if (aba.getRange(linha, 6).getDisplayValue() === 'Sim') aceita = 'Sim';
           aba.getRange(linha, 2, 1, 2).setValues([[nome, sobrenome]]);
           aba.getRange(linha, 6, 1, 2).setValues([[aceita, agora]]);
           return resposta({ ok: true, atualizado: true });
