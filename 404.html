@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <script>
   // Links antigos de receitas (/receitas/nome-da-receita/) vão para a nova página de receitas.
-  if (/^\/receitas\/./i.test(location.pathname)) location.replace('/receitas/');
+  var antiga = location.pathname.match(/^\/receitas\/([a-z0-9-]+)\/?$/i);
+  if (antiga) location.replace('/receitas/#' + antiga[1].toLowerCase());
+  else if (/^\/receitas\/./i.test(location.pathname)) location.replace('/receitas/');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada — Casa do Camarão</title>

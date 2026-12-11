@@ -11,19 +11,199 @@
 //   produto: 'camarao',                      // uma das chaves de PRODUTOS (lá embaixo); várias: ['camarao', 'lula']
 //   foto: 'midia/camarao-alho-e-oleo.jpg',   // opcional
 //   video: 'midia/camarao-alho-e-oleo.mp4',  // opcional (vertical, 9:16)
+//   descricao: 'Frase curta abaixo do título', // opcional
 //   tempo: '20 min',                         // opcional
-//   porcoes: '2 pessoas',                    // opcional
+//   porcoes: '2 pessoas',                    // opcional (aparece como "Rende")
+//   autor: 'Receita da chef Fulana',         // opcional
 //   ingredientes: [
 //     '500 g de camarão limpo',
-//     '4 dentes de alho'
+//     '4 dentes de alho',
+//     { grupo: 'Molho', itens: ['200 g de creme de leite'] }   // subgrupo opcional
 //   ],
 //   preparo: [
 //     'Primeiro passo.',
-//     'Segundo passo.'
-//   ]
+//     { titulo: 'Faça o molho', texto: 'Passo com título.' }  // título opcional
+//   ],
+//   dica: 'Dica importante.'                 // opcional
 // },
 
 window.RECEITAS = [
+  {
+    id: 'camarao-internacional',
+    titulo: 'Camarão Internacional',
+    produto: 'camarao',
+    foto: 'midia/camarao-internacional.jpg',
+    ingredientes: [
+      '1 fio de azeite',
+      '1 colher de sopa de manteiga',
+      '10 g de alho picado',
+      '50 g de cebola picada',
+      '150 g de ervilha fresca',
+      '50 g de presunto picado',
+      '400 g de creme de leite',
+      '400 g de requeijão cremoso',
+      '400 g de arroz branco cozido',
+      '200 g de muçarela picada ou ralada, mais muçarela para gratinar',
+      'Pimenta-do-reino ralada a gosto',
+      '600 g de camarão refogado',
+      'Batata palha caseira ou industrializada',
+      'Camarões descascados, com a ponta do rabo, para decorar'
+    ],
+    preparo: [
+      'Aqueça o azeite e a manteiga em uma panela.',
+      'Refogue o alho e a cebola até dourarem levemente.',
+      'Acrescente a ervilha fresca.',
+      'Junte o presunto e mexa por cerca de 1 minuto.',
+      'Acrescente o creme de leite e o requeijão. Mexa até o creme ficar homogêneo.',
+      'Adicione o arroz cozido e misture bem.',
+      'Junte a muçarela e mexa até começar a derreter.',
+      'Tempere com pimenta-do-reino a gosto.',
+      'Acrescente o camarão refogado e misture delicadamente.',
+      'Transfira para um refratário.',
+      'Cubra com muçarela. Leve ao forno preaquecido a 200 °C por 15 a 20 minutos, ou até gratinar.',
+      'Retire do forno e finalize com batata palha.',
+      'Decore com os camarões com a ponta do rabo e sirva em seguida.'
+    ]
+  },
+  {
+    id: 'salpicao-de-camarao',
+    titulo: 'Salpicão de Camarão',
+    produto: 'camarao',
+    foto: 'midia/salpicao-de-camarao.jpg',
+    porcoes: '2 kg',
+    autor: 'Receita da chef Danielle Gomide',
+    ingredientes: [
+      '500 g de camarão',
+      '200 g de batata palha',
+      '100 g de azeitonas',
+      '300 g de milho in natura ou em conserva',
+      '100 g de ervilha',
+      '200 g de cenoura ralada',
+      '200 g de uvas-passas',
+      '300 g de maçã verde em cubos',
+      '100 g de cebola roxa picada',
+      '20 g de salsinha picada',
+      '10 g de cebolinha picada',
+      'Azeite e sal a gosto',
+      'Manteiga para refogar',
+      '200 ml de água, se usar milho in natura',
+      { grupo: 'Molho', itens: [
+        '160 g de requeijão',
+        '240 g de maionese',
+        '200 g de creme de leite'
+      ] }
+    ],
+    preparo: [
+      { titulo: 'Refogue os camarões', texto: 'Seque bem, tempere com sal e refogue rapidamente em azeite. Retire da frigideira assim que ficarem rosados e opacos. Reserve 8 para decorar.' },
+      { titulo: 'Refogue a cenoura e a ervilha', texto: 'Refogue separadamente em azeite e manteiga, usando 2 colheres de sobremesa de manteiga e sal a gosto.' },
+      { titulo: 'Prepare o milho', texto: 'Refogue o milho in natura com azeite, 2 colheres de sopa de manteiga e sal. Junte 200 ml de água e cozinhe até ficar macio. Se usar milho em conserva, escorra.' },
+      { titulo: 'Faça o molho', texto: 'Misture o requeijão, a maionese e o creme de leite até obter um creme homogêneo.' },
+      { titulo: 'Monte o salpicão', texto: 'Deixe os refogados esfriarem. Junte o milho, a cenoura, a ervilha, as azeitonas, a maçã, as uvas-passas, a cebola, as ervas e os camarões. Misture com o molho.' },
+      { titulo: 'Leve à geladeira', texto: 'Transfira para uma travessa e leve à geladeira para firmar e apurar o sabor.' },
+      { titulo: 'Finalize na hora de servir', texto: 'Distribua a batata palha nas bordas e coloque os camarões reservados no centro.' }
+    ]
+  },
+  {
+    id: 'vatapa-de-camarao',
+    titulo: 'Vatapá de Camarão',
+    produto: 'camarao',
+    foto: 'midia/vatapa-de-camarao.jpg',
+    descricao: 'Uma receita simples e sofisticada para qualquer ocasião.',
+    ingredientes: [
+      '500 g de camarão',
+      '1 cebola',
+      '2 pimentas-de-cheiro',
+      'Azeite de dendê',
+      'Sal a gosto',
+      '200 ml de leite de coco',
+      '1 caixinha de creme de leite',
+      '1 xícara de farinha de trigo ou maisena',
+      '600 ml de água',
+      'Jambu a gosto',
+      { grupo: 'Para o caldo', itens: [
+        'Cabeças do camarão',
+        '1 litro de água',
+        '1 cebola',
+        '1 pimentinha-de-cheiro'
+      ] }
+    ],
+    preparo: [
+      'Bata as cabeças do camarão com 1 litro de água, 1 cebola e 1 pimentinha-de-cheiro. Coe e reserve.',
+      'Refogue a cebola e as pimentas-de-cheiro no azeite de dendê. Junte o camarão e tempere com sal.',
+      'Acrescente o leite de coco, o creme de leite e o caldo reservado.',
+      'Bata a farinha de trigo ou a maisena com 600 ml de água no liquidificador. Junte ao vatapá e mexa até engrossar e ficar cremoso.',
+      'Misture o jambu já cozido e sirva quente.'
+    ]
+  },
+  {
+    id: 'pao-de-alho-com-camarao',
+    titulo: 'Pão de Alho com Camarão',
+    produto: 'camarao',
+    foto: 'midia/pao-de-alho-com-camarao.jpg',
+    descricao: 'Cremoso e irresistível.',
+    ingredientes: [
+      'Pão tipo baguete',
+      'Maionese',
+      'Queijo muçarela',
+      'Salsinha',
+      'Alho',
+      'Sal a gosto',
+      'Camarão eviscerado (M)'
+    ],
+    preparo: [
+      'Corte a baguete ao meio, no sentido do comprimento.',
+      'Misture a maionese, a muçarela ralada, o alho, a salsinha e o sal.',
+      'Espalhe a pasta sobre o pão.',
+      'Distribua os camarões por cima da pasta.',
+      'Leve ao forno preaquecido até gratinar e os camarões estarem cozidos.',
+      'Corte em porções e sirva quente.'
+    ],
+    dica: 'Descongele e seque bem os camarões antes de montar o pão.'
+  },
+  {
+    id: 'camarao-refogado',
+    titulo: 'Camarão Refogado',
+    produto: 'camarao',
+    foto: 'midia/camarao-refogado.jpg',
+    ingredientes: [
+      'Camarão descongelado',
+      'Azeite de oliva',
+      'Sal a gosto',
+      'Pimenta-do-reino a gosto'
+    ],
+    preparo: [
+      'Depois de descongelar, seque bem o camarão com papel-toalha.',
+      'Tempere com sal e pimenta-do-reino somente na hora de ir para a frigideira.',
+      'Aqueça bem uma frigideira com azeite. Ela precisa estar bem quente.',
+      'Coloque poucos camarões por vez, sem amontoar, para que eles selem e não cozinhem.',
+      'Sele até ficar rosado de um lado; vire e sele rapidamente o outro lado. Retire da frigideira.'
+    ],
+    dica: 'O camarão tem proteína sensível: não deixe tempo demais na frigideira, para não ficar borrachudo.'
+  },
+  {
+    id: 'creme-de-camarao',
+    titulo: 'Creme de Camarão',
+    produto: 'camarao',
+    foto: 'midia/creme-de-camarao.jpg',
+    ingredientes: [
+      '1 kg de camarão rosa',
+      '1 cebola grande',
+      '2 tomates',
+      '1 lata de creme de leite',
+      '2 copos de leite',
+      '2 colheres de Maizena',
+      '3 colheres de requeijão',
+      'Cheiro-verde, sal e pimenta-do-reino a gosto',
+      'Azeite para refogar'
+    ],
+    preparo: [
+      'Seque os camarões com papel-toalha. Tempere na hora com sal e pimenta-do-reino.',
+      'Aqueça o azeite na frigideira. Refogue poucos camarões por vez, bem rapidamente dos dois lados, e reserve.',
+      'Na mesma frigideira, refogue a cebola até dourar. Junte os tomates e o cheiro-verde.',
+      'Adicione o leite com a Maizena diluída, mexa até engrossar e misture o requeijão.',
+      'Junte o creme de leite e devolva os camarões ao creme quente para terminarem de cozinhar. Sirva.'
+    ]
+  }
 ];
 
 // Produtos que viram os botões de filtro, nesta ordem. Só aparecem os que

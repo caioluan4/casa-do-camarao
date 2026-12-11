@@ -53,21 +53,21 @@
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   /* Lista */
-  .filtros { display: flex; gap: 8px; overflow-x: auto; margin: 26px -20px 22px; padding: 0 20px 4px; scrollbar-width: none; }
+  .filtros { display: flex; gap: 8px; overflow-x: auto; margin: 26px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
   .filtros::-webkit-scrollbar { display: none; }
   .chip { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #d8d8d8; background: transparent; border: 1.5px solid #3d3d3d; padding: 9px 15px; cursor: pointer; }
   .chip[aria-pressed="true"] { color: #fff; background: #C7092B; border-color: #C7092B; }
-  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  @media (max-width: 520px) { .grade { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
-  .card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #262626; color: #fff; }
+  .grade { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  @media (max-width: 520px) { .grade { grid-template-columns: 1fr; gap: 12px; } }
+  .card { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #262626; color: #fff; }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .card:hover img { transform: scale(1.05); }
   .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 75%); }
   .card-sem-foto { background: radial-gradient(circle at 50% 30%, #3d0a12 0%, #202020 70%); }
   .card-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
   .tag { align-self: flex-start; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #ff6b6b; }
-  .card-titulo { font-size: 16px; line-height: 1.15; text-transform: uppercase; }
-  @media (max-width: 520px) { .card-titulo { font-size: 13px; } .card-body { padding: 10px; } }
+  .card-titulo { font-size: 19px; line-height: 1.15; text-transform: uppercase; }
+  @media (max-width: 520px) { .card-titulo { font-size: 18px; } }
   .vazio { margin-top: 28px; padding: 40px 24px; text-align: center; background: #202020; border: 1px solid #2e2e2e; color: #a3a3a3; line-height: 1.6; }
   .vazio strong { display: block; margin-bottom: 6px; font-size: 18px; text-transform: uppercase; color: #f2f2f0; }
 
@@ -83,6 +83,14 @@
   .midia video, .midia img { display: block; width: 100%; }
   .midia video { aspect-ratio: 9 / 16; object-fit: contain; }
   .midia img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .descricao { margin: -6px 0 16px; font-size: 16px; line-height: 1.5; color: #a3a3a3; }
+  .foto-receita { margin: 0 0 32px; overflow: hidden; background: #000; }
+  .foto-receita img { display: block; width: 100%; height: auto; }
+  .grupo { margin: 26px 0 14px; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: #f2f2f0; }
+  .passo-titulo { display: block; margin-bottom: 2px; font-weight: 700; color: #f2f2f0; }
+  .dica { margin-top: 36px; padding: 16px 18px; background: rgba(38,153,166,0.1); border-left: 3px solid #2699A6; font-size: 15px; line-height: 1.6; color: #e5e5e5; }
+  .dica b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #2699A6; }
+  .autor { margin: 28px 0 0; font-size: 13px; letter-spacing: 0.3px; color: #a3a3a3; }
   .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; align-items: start; }
   .colunas h2 { margin: 0 0 20px; font-size: 17px; letter-spacing: 0.3px; text-transform: uppercase; }
   .ingredientes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 13px; }
@@ -162,7 +170,7 @@
     <section id="tela-lista" hidden>
       <span class="kicker" id="saudacao">Receitas</span>
       <h1>Receitas da Casa do Camarão</h1>
-      <p class="lead">Escolha o produto e veja o passo a passo.</p>
+      <p class="lead">Escolha uma receita e veja o passo a passo.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por produto"></div>
       <div class="grade" id="grade"></div>
       <div class="vazio" id="vazio" hidden>
@@ -375,22 +383,42 @@
       var video = el('video', { controls: '', playsinline: '', preload: 'metadata' }, [el('source', { src: r.video, type: 'video/mp4' })]);
       if (r.foto) video.setAttribute('poster', r.foto);
       midia = el('div', { classe: 'midia' }, [video]);
-    } else if (r.foto) {
-      midia = el('div', { classe: 'midia' }, [el('img', { src: r.foto, alt: r.titulo })]);
     }
 
-    var ingredientes = el('ul', { classe: 'ingredientes' });
-    (r.ingredientes || []).forEach(function (i) { ingredientes.appendChild(el('li', { texto: i })); });
+    // Ingredientes: textos soltos e, opcionalmente, subgrupos { grupo, itens }
+    var blocoIngredientes = el('div', {}, [el('h2', { texto: 'Ingredientes', style: 'color:#ff6b6b' })]);
+    var listaAtual = null;
+    (r.ingredientes || []).forEach(function (i) {
+      if (i && typeof i === 'object') {
+        blocoIngredientes.appendChild(el('h3', { classe: 'grupo', texto: i.grupo }));
+        var sub = el('ul', { classe: 'ingredientes' });
+        (i.itens || []).forEach(function (x) { sub.appendChild(el('li', { texto: x })); });
+        blocoIngredientes.appendChild(sub);
+        listaAtual = null;
+      } else {
+        if (!listaAtual) { listaAtual = el('ul', { classe: 'ingredientes' }); blocoIngredientes.appendChild(listaAtual); }
+        listaAtual.appendChild(el('li', { texto: i }));
+      }
+    });
+
+    // Passos: texto ou { titulo, texto }
     var passos = el('ol', { classe: 'passos' });
     (r.preparo || []).forEach(function (p, n) {
+      var texto = el('span', { classe: 'passo-texto' });
+      if (p && typeof p === 'object') {
+        texto.appendChild(el('span', { classe: 'passo-titulo', texto: p.titulo }));
+        texto.appendChild(document.createTextNode(p.texto || ''));
+      } else {
+        texto.textContent = p;
+      }
       passos.appendChild(el('li', {}, [
         el('span', { classe: 'passo-num', texto: String(n + 1).padStart(2, '0') }),
-        el('span', { classe: 'passo-texto', texto: p })
+        texto
       ]));
     });
 
     var colunas = el('div', { classe: 'colunas' }, [
-      el('div', {}, [el('h2', { texto: 'Ingredientes', style: 'color:#ff6b6b' }), ingredientes]),
+      blocoIngredientes,
       el('div', {}, [el('h2', { texto: 'Modo de preparo', style: 'color:#2699A6' }), passos])
     ]);
 
@@ -402,8 +430,16 @@
 
     box.appendChild(el('span', { classe: 'kicker', texto: produtos.join(' · ') }));
     box.appendChild(el('h1', { texto: r.titulo }));
+    if (r.descricao) box.appendChild(el('p', { classe: 'descricao', texto: r.descricao }));
     box.appendChild(meta);
-    box.appendChild(midia ? el('div', { classe: 'receita-layout' }, [midia, colunas]) : colunas);
+    if (midia) {
+      box.appendChild(el('div', { classe: 'receita-layout' }, [midia, colunas]));
+    } else {
+      if (r.foto) box.appendChild(el('div', { classe: 'foto-receita' }, [el('img', { src: r.foto, alt: r.titulo })]));
+      box.appendChild(colunas);
+    }
+    if (r.dica) box.appendChild(el('div', { classe: 'dica' }, [el('b', { texto: 'Dica importante' }), document.createTextNode(r.dica)]));
+    if (r.autor) box.appendChild(el('p', { classe: 'autor', texto: r.autor }));
     box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo]));
     document.title = r.titulo + ' — Receitas — Casa do Camarão';
     evento('receitas-ver/' + r.id);
