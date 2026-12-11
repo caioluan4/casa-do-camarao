@@ -25,6 +25,7 @@
 //     'Primeiro passo.',
 //     { titulo: 'Faça o molho', texto: 'Passo com título.' }  // título opcional
 //   ],
+//   dicaTitulo: 'Dica da chef',              // opcional (padrão: "Dica importante")
 //   dica: 'Dica importante.'                 // opcional
 // },
 
@@ -209,6 +210,70 @@ window.RECEITAS = [
       'Na mesma frigideira, refogue a cebola até dourar. Junte os tomates e o cheiro-verde.',
       'Adicione o leite com a Maizena diluída, mexa até engrossar e misture o requeijão.',
       'Junte o creme de leite e devolva os camarões ao creme quente para terminarem de cozinhar. Sirva.'
+    ]
+  },
+  {
+    id: 'salada-de-bacalhau',
+    titulo: 'Salada de Bacalhau',
+    produto: 'bacalhau',
+    foto: 'midia/salada-de-bacalhau.jpg',
+    ficha: 'midia/salada-de-bacalhau-ficha.jpg',
+    porcoes: '1 kg',
+    autor: 'Receita da chef Danielle Gomide · @chefdaniellegomide',
+    ingredientes: [
+      '500 g de bacalhau desfiado',
+      '250 g de batata cortada em palitos',
+      '250 g de cebola em meia-lua (rodelas cortadas ao meio)',
+      '120 g de pimentão amarelo',
+      '120 g de pimentão vermelho',
+      '70 g de azeitonas pretas',
+      '120 ml de azeite de oliva extravirgem',
+      'Cebolinha e cheiro-verde a gosto',
+      'Sal a gosto'
+    ],
+    preparo: [
+      'Se utilizar bacalhau salgado, dessalgue-o previamente. Afervente o bacalhau, escorra e reserve a água do cozimento.',
+      'Na mesma água, cozinhe as batatas cortadas em palitos de espessura média. Se forem muito compridos, corte-os ao meio. Deixe al dente, escorra e tempere com azeite e um pouco de sal.',
+      'Refogue a cebola no azeite até ficar transparente. Retire e reserve.',
+      'No mesmo azeite, refogue os pimentões vermelho e amarelo. Acrescente sal a gosto.',
+      'Misture o bacalhau em lascas, a cebola, os pimentões, as azeitonas pretas, a cebolinha e o cheiro-verde.',
+      'Acrescente as batatas, misture delicadamente para não quebrá-las e regue generosamente com azeite.'
+    ],
+    dicaTitulo: 'Dica da chef',
+    dica: 'Utilize um azeite de boa qualidade. Ele faz toda a diferença no sabor.'
+  },
+  {
+    id: 'bacalhoada',
+    titulo: 'Bacalhoada',
+    produto: 'bacalhau',
+    foto: 'midia/bacalhoada.jpg',
+    ficha: 'midia/bacalhoada-ficha.jpg',
+    descricao: 'Com lombo de bacalhau (800 g).',
+    porcoes: '4 a 5 pessoas',
+    ingredientes: [
+      '1 lombo de bacalhau dessalgado (800 g)',
+      '500 ml de leite',
+      '500 g de batatas em rodelas, pré-cozidas',
+      '1 cebola grande em rodelas',
+      '300 g de tomates-cereja inteiros',
+      '½ pimentão vermelho em tiras',
+      '½ pimentão amarelo em tiras',
+      '10 a 12 ovos de codorna cozidos',
+      'Azeitonas pretas a gosto (opcional)',
+      'Azeite extravirgem a gosto',
+      'Salsinha picada para finalizar',
+      'Pimenta-do-reino a gosto (opcional)'
+    ],
+    preparo: [
+      'Ferva o lombo de bacalhau no leite por cerca de 5 minutos. Retire do leite e reserve.',
+      'Pré-cozinhe as batatas até ficarem levemente macias.',
+      'Faça uma camada de batatas na travessa.',
+      'Disponha o lombo de bacalhau sobre as batatas.',
+      'Acrescente a cebola, os tomates-cereja inteiros e os pimentões.',
+      'Distribua os ovos de codorna e as azeitonas.',
+      'Regue com bastante azeite e, se quiser, tempere com pimenta-do-reino.',
+      'Leve ao forno preaquecido a 180 °C por 30 a 35 minutos, até os legumes ficarem cozidos.',
+      'Finalize com salsinha picada e sirva.'
     ]
   }
 ];
