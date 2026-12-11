@@ -57,8 +57,11 @@
   .filtros::-webkit-scrollbar { display: none; }
   .chip { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #d8d8d8; background: transparent; border: 1.5px solid #3d3d3d; padding: 9px 15px; cursor: pointer; }
   .chip[aria-pressed="true"] { color: #fff; background: #C7092B; border-color: #C7092B; }
-  .grade { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  @media (max-width: 520px) { .grade { grid-template-columns: 1fr; gap: 12px; } }
+  .secao { margin-top: 30px; }
+  .secao-titulo { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #2e2e2e; font-size: 22px; letter-spacing: 0.3px; text-transform: uppercase; color: #f2f2f0; }
+  .secao-titulo span { font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #8a8a8a; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; gap: 12px; } }
   .card { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #262626; color: #fff; }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .card:hover img { transform: scale(1.05); }
@@ -172,7 +175,7 @@
       <h1>Receitas da Casa do Camarão</h1>
       <p class="lead">Escolha uma receita e veja o passo a passo.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por produto"></div>
-      <div class="grade" id="grade"></div>
+      <div id="grade"></div>
       <div class="vazio" id="vazio" hidden>
         <strong>Receitas chegando!</strong>
         Estamos preparando as receitas. Volte em breve e escaneie o QR code de novo na loja.
@@ -331,14 +334,10 @@
 
   // ---------- lista ----------
   function montarFiltros() {
-    var presentes = {};
-    RECEITAS.forEach(function (r) { produtosDe(r).forEach(function (p) { presentes[p] = true; }); });
-    var ordem = Object.keys(PRODUTOS).filter(function (p) { return presentes[p]; });
-    Object.keys(presentes).forEach(function (p) { if (ordem.indexOf(p) === -1) ordem.push(p); });
-
+    var ordem = produtosEmOrdem();
     var caixa = document.getElementById('filtros');
     caixa.innerHTML = '';
-    caixa.hidden = ordem.length < 2;
+    caixa.hidden = ordem.length === 0;
     ['todas'].concat(ordem).forEach(function (p) {
       var b = el('button', { type: 'button', classe: 'chip', 'aria-pressed': String(p === filtroAtual), texto: p === 'todas' ? 'Todas' : nomeProduto(p) });
       b.addEventListener('click', function () {
@@ -350,11 +349,35 @@
     });
   }
 
+  // Uma seção por produto (Camarão, Lagosta...), na ordem de PRODUTOS.
+  function produtosEmOrdem() {
+    var presentes = {};
+    RECEITAS.forEach(function (r) { produtosDe(r).forEach(function (p) { presentes[p] = true; }); });
+    var ordem = Object.keys(PRODUTOS).filter(function (p) { return presentes[p]; });
+    Object.keys(presentes).forEach(function (p) { if (ordem.indexOf(p) === -1) ordem.push(p); });
+    return ordem;
+  }
+
   function montarGrade() {
     var grade = document.getElementById('grade');
     grade.innerHTML = '';
-    var lista = RECEITAS.filter(function (r) { return filtroAtual === 'todas' || produtosDe(r).indexOf(filtroAtual) !== -1; });
     document.getElementById('vazio').hidden = RECEITAS.length > 0;
+    produtosEmOrdem().forEach(function (produto) {
+      if (filtroAtual !== 'todas' && filtroAtual !== produto) return;
+      var lista = RECEITAS.filter(function (r) { return produtosDe(r).indexOf(produto) !== -1; });
+      var cards = el('div', { classe: 'cards' });
+      montarCards(cards, lista);
+      grade.appendChild(el('section', { classe: 'secao' }, [
+        el('h2', { classe: 'secao-titulo' }, [
+          document.createTextNode(nomeProduto(produto)),
+          el('span', { texto: lista.length + (lista.length === 1 ? ' receita' : ' receitas') })
+        ]),
+        cards
+      ]));
+    });
+  }
+
+  function montarCards(grade, lista) {
     lista.forEach(function (r) {
       var foto = r.foto ? el('img', { src: r.foto, alt: '', loading: 'lazy' }) : null;
       var card = el('a', { href: '#' + r.id, classe: 'card' + (foto ? '' : ' card-sem-foto') }, [
