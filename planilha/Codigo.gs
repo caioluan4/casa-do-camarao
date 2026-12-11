@@ -4,23 +4,27 @@
  *
  * Como instalar: veja COMO-CONFIGURAR.md, na mesma pasta.
  *
- * Colunas: Data do cadastro | Nome | Sobrenome | Telefone | WhatsApp | Aceita mensagens | Atualizado em
+ * Colunas: Data do cadastro | Nome | Telefone | WhatsApp | Aceita mensagens | Atualizado em
  * Se o mesmo telefone se cadastrar de novo, a linha existente é atualizada (não duplica).
+ * Planilha antiga, com coluna "Sobrenome": no primeiro cadastro (ou rodando juntarNomeESobrenome)
+ * o sobrenome é juntado ao nome e a coluna é apagada.
  */
 
 var NOME_ABA = 'Contatos';
-var CABECALHO = ['Data do cadastro', 'Nome', 'Sobrenome', 'Telefone', 'WhatsApp', 'Aceita mensagens', 'Atualizado em'];
-var COL_TELEFONE = 4;
+var CABECALHO = ['Data do cadastro', 'Nome', 'Telefone', 'WhatsApp', 'Aceita mensagens', 'Atualizado em'];
+var COL_NOME = 2;
+var COL_TELEFONE = 3;
+var COL_ACEITA = 5;
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
 
-  var nome = limparNome(p.nome, 40);
-  var sobrenome = limparNome(p.sobrenome, 60);
+  // O site manda "nomeCompleto"; nome + sobrenome fica para envios antigos.
+  var nome = limparNome(p.nomeCompleto || ((p.nome || '') + ' ' + (p.sobrenome || '')), 100);
   var tel = String(p.telefone || '').replace(/\D/g, '');
   var aceita = p.aceita === 'sim' ? 'Sim' : 'Não';
 
-  if (!nome || !sobrenome || !/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(tel)) {
+  if (!nome || nome.indexOf(' ') === -1 || !/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(tel)) {
     return resposta({ ok: false, erro: 'dados inválidos' });
   }
 
@@ -40,14 +44,14 @@ function doPost(e) {
           var linha = i + 2;
           // Quem já aceitou continua "Sim": o iPhone esquece o cadastro e a pessoa
           // pode se cadastrar de novo sem marcar a caixa. Para sair, ela pede pelo WhatsApp.
-          if (aba.getRange(linha, 6).getDisplayValue() === 'Sim') aceita = 'Sim';
-          aba.getRange(linha, 2, 1, 2).setValues([[nome, sobrenome]]);
-          aba.getRange(linha, 6, 1, 2).setValues([[aceita, agora]]);
+          if (aba.getRange(linha, COL_ACEITA).getDisplayValue() === 'Sim') aceita = 'Sim';
+          aba.getRange(linha, COL_NOME).setValue(nome);
+          aba.getRange(linha, COL_ACEITA, 1, 2).setValues([[aceita, agora]]);
           return resposta({ ok: true, atualizado: true });
         }
       }
     }
-    aba.appendRow([agora, nome, sobrenome, telefone, whatsapp, aceita, agora]);
+    aba.appendRow([agora, nome, telefone, whatsapp, aceita, agora]);
   } finally {
     lock.releaseLock();
   }
@@ -70,12 +74,32 @@ function obterAba() {
     aba.getRange(1, 1, 1, CABECALHO.length).setFontWeight('bold');
     aba.setFrozenRows(1);
     // Telefone como texto puro, para a planilha não transformar em número.
-    aba.getRange('D:D').setNumberFormat('@');
+    aba.getRange('C:C').setNumberFormat('@');
     aba.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
-    aba.getRange('G:G').setNumberFormat('dd/mm/yyyy hh:mm');
+    aba.getRange('F:F').setNumberFormat('dd/mm/yyyy hh:mm');
     pintarAceite(aba);
+  } else if (aba.getRange(1, 3).getDisplayValue() === 'Sobrenome') {
+    migrarSobrenome(aba);
   }
   return aba;
+}
+
+// Junta "Sobrenome" à coluna "Nome" e apaga a coluna "Sobrenome" (planilhas antigas).
+// Acontece sozinho no próximo cadastro; para fazer na hora, escolha
+// "juntarNomeESobrenome" no menu de funções do editor e clique em Executar.
+function juntarNomeESobrenome() {
+  obterAba();
+}
+
+function migrarSobrenome(aba) {
+  var ultima = aba.getLastRow();
+  if (ultima > 1) {
+    var valores = aba.getRange(2, 2, ultima - 1, 2).getDisplayValues();
+    var nomes = valores.map(function (v) { return [(v[0] + ' ' + v[1]).replace(/\s+/g, ' ').trim()]; });
+    aba.getRange(2, 2, ultima - 1, 1).setValues(nomes);
+  }
+  aba.deleteColumn(3);
+  pintarAceite(aba);
 }
 
 // Pinta a coluna "Aceita mensagens": Sim em verde, Não em vermelho.
@@ -86,9 +110,9 @@ function aplicarCores() {
 }
 
 function pintarAceite(aba) {
-  var coluna = aba.getRange('F2:F');
+  var coluna = aba.getRange('E2:E');
   var regras = aba.getConditionalFormatRules().filter(function (regra) {
-    return !regra.getRanges().some(function (r) { return r.getColumn() === 6 && r.getNumColumns() === 1; });
+    return !regra.getRanges().some(function (r) { return r.getColumn() === COL_ACEITA && r.getNumColumns() === 1; });
   });
   regras.push(SpreadsheetApp.newConditionalFormatRule()
     .whenTextEqualTo('Sim').setBackground('#d9f2e3').setFontColor('#137333').setBold(true)

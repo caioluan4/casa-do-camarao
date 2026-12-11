@@ -334,7 +334,7 @@
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    // Um campo só ("Nome completo"): a 1ª palavra vai para Nome e o resto para Sobrenome na planilha.
+    // Um campo só ("Nome completo"). Também manda nome/sobrenome separados para o script antigo da planilha.
     var completo = nomeLimpo(form.nome.value);
     var partes = completo.split(' ');
     var nome = partes[0];
@@ -354,7 +354,7 @@
     // Campo escondido: só robôs preenchem. Finge que deu certo e não envia.
     var robo = form.empresa.value !== '';
 
-    var dados = { nome: nome, sobrenome: sobrenome, telefone: tel, aceita: form.aceita.checked ? 'sim' : 'nao' };
+    var dados = { nomeCompleto: completo, nome: nome, sobrenome: sobrenome, telefone: tel, aceita: form.aceita.checked ? 'sim' : 'nao' };
     if (!robo) {
       enviar(dados).catch(function () { gravar(CHAVE_PENDENTE, dados); });
       evento('receitas-cadastro');
