@@ -70,8 +70,30 @@ function obterAba() {
     aba.getRange('D:D').setNumberFormat('@');
     aba.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
     aba.getRange('G:G').setNumberFormat('dd/mm/yyyy hh:mm');
+    pintarAceite(aba);
   }
   return aba;
+}
+
+// Pinta a coluna "Aceita mensagens": Sim em verde, Não em vermelho.
+// Para uma planilha que já existe, escolha "aplicarCores" no menu de funções
+// do editor e clique em Executar (uma vez só).
+function aplicarCores() {
+  pintarAceite(obterAba());
+}
+
+function pintarAceite(aba) {
+  var coluna = aba.getRange('F2:F');
+  var regras = aba.getConditionalFormatRules().filter(function (regra) {
+    return !regra.getRanges().some(function (r) { return r.getColumn() === 6 && r.getNumColumns() === 1; });
+  });
+  regras.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo('Sim').setBackground('#d9f2e3').setFontColor('#137333').setBold(true)
+    .setRanges([coluna]).build());
+  regras.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo('Não').setBackground('#fce8e6').setFontColor('#c5221f').setBold(true)
+    .setRanges([coluna]).build());
+  aba.setConditionalFormatRules(regras);
 }
 
 // Só letras, espaço, apóstrofo, ponto e hífen; nunca começa com símbolo
