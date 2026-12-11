@@ -1,6 +1,7 @@
-Ícones dos produtos: Noto Emoji, do Google.
-Licença Apache 2.0 — https://github.com/googlefonts/noto-emoji
-Extraídos do pacote @svgmoji/noto (licença MIT).
+Ícones dos produtos: fotos da própria Casa do Camarão (pasta images/landing),
+recortadas em quadrado de 192 x 192 px. A página mostra cada uma em círculo.
+"todas.jpg" é o logo da loja; "frutos-do-mar.jpg" é um recorte da foto da paella.
 
-Para um produto novo, salve o ícone aqui com o mesmo nome da chave do
-produto em receitas.js (ex.: lagosta.svg para a chave "lagosta").
+Para um produto novo, salve aqui uma foto quadrada (.jpg) com o mesmo nome da
+chave do produto em receitas.js (ex.: lula.jpg para a chave "lula").
+Sem foto, o filtro e a seção aparecem só com o nome.

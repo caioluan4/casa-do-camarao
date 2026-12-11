@@ -275,6 +275,107 @@ window.RECEITAS = [
       'Leve ao forno preaquecido a 180 °C por 30 a 35 minutos, até os legumes ficarem cozidos.',
       'Finalize com salsinha picada e sirva.'
     ]
+  },
+  {
+    id: 'paella-de-frutos-do-mar',
+    titulo: 'Paella de Frutos do Mar',
+    produto: 'frutos-do-mar',
+    foto: 'midia/paella-de-frutos-do-mar.jpg',
+    ficha: 'midia/paella-de-frutos-do-mar-ficha.jpg',
+    ingredientes: [
+      '500 g de lula em anéis',
+      '500 g de camarão sem casca',
+      '500 g de mexilhões',
+      '6 xícaras de água quente',
+      '½ xícara de vinho branco',
+      '½ pimentão vermelho',
+      '½ pimentão amarelo',
+      '3 xícaras de arroz parboilizado',
+      '2 tomates ralados',
+      '1 colher de sopa de páprica',
+      '2 dentes de alho',
+      '0,5 g de açafrão',
+      '1 colher de sopa de azeite de oliva',
+      'Sal e pimenta a gosto'
+    ],
+    preparo: [
+      'Embrulhe o açafrão em papel-alumínio e aqueça no fogão por 4 a 5 minutos. Faça uma infusão com a água quente.',
+      'Refogue o alho, os tomates e os pimentões no azeite.',
+      'Junte a páprica, a lula e os mexilhões. Tempere com sal e pimenta.',
+      'Adicione o arroz, o vinho e a infusão. Cozinhe em fogo brando.',
+      'Grelhe os camarões em uma frigideira com azeite. Tempere com sal e pimenta.',
+      'Misture os camarões ao arroz e finalize com um fio de azeite.'
+    ]
+  },
+  {
+    id: 'polvo-panela-pressao',
+    titulo: 'Polvo Macio na Pressão',
+    produto: 'polvo',
+    foto: 'midia/polvo-panela-pressao.jpg',
+    ficha: 'midia/polvo-panela-pressao-ficha.jpg',
+    ingredientes: [
+      '1 polvo de aproximadamente 800 g',
+      '1 cebola grande em rodelas',
+      'Sal a gosto',
+      'Água conforme o manual da panela',
+      'Azeite ou manteiga para dourar'
+    ],
+    preparo: [
+      'Forre o fundo da panela com a cebola. Coloque o polvo por cima e tempere com sal.',
+      'Adicione o volume mínimo de água indicado no manual da sua panela.',
+      'Cozinhe por cerca de 15 minutos a partir do momento em que pegar pressão. Desligue e espere a pressão sair naturalmente antes de abrir.',
+      { titulo: 'Finalização', texto: 'Doure os tentáculos em uma frigideira bem quente com azeite ou manteiga. Fatie e sirva.' }
+    ],
+    dicaTitulo: 'Como saber se está no ponto?',
+    dica: 'Espete a parte mais grossa de um tentáculo com um palito. Se entrar com facilidade, está pronto. O tempo pode variar conforme o tamanho do polvo.'
+  },
+  {
+    id: 'vieira-grelhada',
+    titulo: 'Vieiras Grelhadas',
+    produto: 'vieira',
+    foto: 'midia/vieira-grelhada.jpg',
+    ficha: 'midia/vieira-grelhada-ficha.jpg',
+    descricao: 'Simples e sofisticadas.',
+    ingredientes: [
+      'Vieiras (quantidade desejada)',
+      'Azeite de oliva',
+      'Sal a gosto'
+    ],
+    preparo: [
+      'Descongele completamente as vieiras na geladeira.',
+      'Seque bem cada vieira com papel-toalha para garantir uma boa selagem.',
+      'Aqueça uma frigideira com azeite até ficar bem quente.',
+      'Adicione as vieiras e deixe dourar sem mexer.',
+      'Vire e deixe dourar do outro lado, até estarem cozidas.',
+      'Finalize com uma pitada de sal e sirva imediatamente.'
+    ],
+    dica: 'Evite cozinhar demais para preservar o sabor delicado e a textura das vieiras.'
+  },
+  {
+    id: 'cauda-lagosta-mostarda-limao',
+    titulo: 'Cauda de Lagosta com Molho de Mostarda e Limão',
+    produto: 'lagosta',
+    foto: 'midia/cauda-lagosta-mostarda-limao.jpg',
+    ficha: 'midia/cauda-lagosta-mostarda-limao-ficha.jpg',
+    descricao: 'Uma receita simples e sofisticada para qualquer ocasião.',
+    ingredientes: [
+      { grupo: 'Para a lagosta', itens: ['1 cauda de lagosta'] },
+      { grupo: 'Para o molho', itens: [
+        '2 dentes de alho',
+        'Chicória a gosto',
+        'Pimenta-do-reino a gosto',
+        '1 colher de sopa de manteiga',
+        'Azeite a gosto',
+        '2 colheres de sopa de mostarda',
+        'Suco de 1 limão'
+      ] }
+    ],
+    preparo: [
+      'Misture o alho picado, a chicória, a pimenta-do-reino, a manteiga, o azeite, a mostarda e o suco de limão até formar um molho homogêneo.',
+      'Reserve uma parte do molho para servir. Abra a cauda ao meio e pincele o restante sobre a carne.',
+      'Leve à churrasqueira ou ao forno preaquecido até a carne ficar opaca, macia e levemente dourada.',
+      'Finalize com o molho reservado e sirva imediatamente.'
+    ]
   }
 ];
 
@@ -282,6 +383,7 @@ window.RECEITAS = [
 // tiverem pelo menos uma receita.
 window.PRODUTOS = {
   camarao: 'Camarão',
+  'frutos-do-mar': 'Frutos do Mar',
   lagosta: 'Lagosta',
   polvo: 'Polvo',
   lula: 'Lula',
