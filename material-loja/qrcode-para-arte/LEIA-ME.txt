@@ -4,15 +4,22 @@ Leva para: https://casadocamaraoam1.com.br/receitas/?qr=1
 (o "?qr=1" serve para contar quantas pessoas leram o QR na loja — não remova)
 
 ARQUIVOS
+COM A LOGO NO CENTRO
+- qrcode-com-logo.svg / qrcode-com-logo.pdf ... QR em vetor com a logo, para gráfica e programas de arte
+- qrcode-com-logo.png ......................... imagem grande (3528 x 3528 px, 300 dpi = até 30 cm)
+
+SEM LOGO
 - qrcode.svg / qrcode.pdf ............ vetor, para gráfica e programas de arte (Illustrator, Corel, Canva)
 - qrcode.png ......................... imagem grande (2989 x 2989 px, 300 dpi = até 25 cm)
 - qrcode-fundo-transparente.svg/.png . sem fundo, para colocar sobre uma área clara da arte
 
 PARA O QR CONTINUAR FUNCIONANDO
-1. Tamanho mínimo impresso: 3 x 3 cm (de preferência 5 cm ou mais em display de balcão).
+1. Tamanho mínimo impresso: 3 x 3 cm sem logo, 4 x 4 cm com logo
+   (de preferência 5 cm ou mais em display de balcão).
 2. Mantenha a margem branca em volta (já vem no arquivo). Não encoste texto ou imagem no QR.
 3. Quadradinhos escuros sobre fundo claro. Não inverta (QR branco em fundo escuro
    não funciona em alguns celulares). Pode trocar o preto por outra cor bem escura.
 4. Não estique, não distorça e não coloque efeitos, sombras ou foto por cima.
+   Na versão com logo, não aumente a logo: ela já está no tamanho máximo seguro.
 5. Antes de imprimir, teste lendo com a câmera de 2 ou 3 celulares diferentes
    (de preferência um iPhone e um Android), na distância em que o cliente vai ler.
