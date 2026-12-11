@@ -461,25 +461,41 @@
       }
     });
 
-    // Passos: texto ou { titulo, texto }
-    var passos = el('ol', { classe: 'passos' });
-    (r.preparo || []).forEach(function (p, n) {
-      var texto = el('span', { classe: 'passo-texto' });
-      if (p && typeof p === 'object') {
-        texto.appendChild(el('span', { classe: 'passo-titulo', texto: p.titulo }));
-        texto.appendChild(document.createTextNode(p.texto || ''));
+    // Passos: texto, { titulo, texto } ou subgrupos { grupo, itens } (numeração recomeça em cada grupo)
+    var blocoPassos = el('div', {}, [el('h2', { texto: 'Modo de preparo', style: 'color:#2699A6' })]);
+    function listaDePassos(lista) {
+      var ol = el('ol', { classe: 'passos' });
+      lista.forEach(function (p, n) {
+        var texto = el('span', { classe: 'passo-texto' });
+        if (p && typeof p === 'object') {
+          texto.appendChild(el('span', { classe: 'passo-titulo', texto: p.titulo }));
+          texto.appendChild(document.createTextNode(p.texto || ''));
+        } else {
+          texto.textContent = p;
+        }
+        ol.appendChild(el('li', {}, [
+          el('span', { classe: 'passo-num', texto: String(n + 1).padStart(2, '0') }),
+          texto
+        ]));
+      });
+      return ol;
+    }
+    var soltos = [];
+    function fecharSoltos() { if (soltos.length) { blocoPassos.appendChild(listaDePassos(soltos)); soltos = []; } }
+    (r.preparo || []).forEach(function (p) {
+      if (p && typeof p === 'object' && p.grupo) {
+        fecharSoltos();
+        blocoPassos.appendChild(el('h3', { classe: 'grupo', texto: p.grupo }));
+        blocoPassos.appendChild(listaDePassos(p.itens || []));
       } else {
-        texto.textContent = p;
+        soltos.push(p);
       }
-      passos.appendChild(el('li', {}, [
-        el('span', { classe: 'passo-num', texto: String(n + 1).padStart(2, '0') }),
-        texto
-      ]));
     });
+    fecharSoltos();
 
     var colunas = el('div', { classe: 'colunas' }, [
       blocoIngredientes,
-      el('div', {}, [el('h2', { texto: 'Modo de preparo', style: 'color:#2699A6' }), passos])
+      blocoPassos
     ]);
 
     var msg = 'Olá! Vi a receita "' + r.titulo + '" no site e quero fazer um pedido' + (produtos.length ? ' de ' + produtos.join(' e ').toLowerCase() : '') + '.';

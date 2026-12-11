@@ -23,7 +23,8 @@
 //   ],
 //   preparo: [
 //     'Primeiro passo.',
-//     { titulo: 'Faça o molho', texto: 'Passo com título.' }  // título opcional
+//     { titulo: 'Faça o molho', texto: 'Passo com título.' },  // título opcional
+//     { grupo: 'Preparo do arroz', itens: ['Passo 1.', 'Passo 2.'] } // subgrupo opcional (numeração recomeça)
 //   ],
 //   dicaTitulo: 'Dica da chef',              // opcional (padrão: "Dica importante")
 //   dica: 'Dica importante.'                 // opcional
@@ -376,6 +377,64 @@ window.RECEITAS = [
       'Leve à churrasqueira ou ao forno preaquecido até a carne ficar opaca, macia e levemente dourada.',
       'Finalize com o molho reservado e sirva imediatamente.'
     ]
+  },
+  {
+    id: 'carne-de-caranguejo',
+    titulo: 'Carne de Caranguejo',
+    produto: 'caranguejo',
+    foto: 'midia/carne-de-caranguejo.jpg',
+    ficha: 'midia/carne-de-caranguejo-ficha.jpg',
+    ingredientes: [
+      '1 kg de carne de caranguejo',
+      '150 ml de azeite',
+      '1 cebola grande picada',
+      '4 pimentinhas-de-cheiro picadas',
+      '2 dentes de alho picados',
+      'Sal a gosto',
+      'Cheiro-verde a gosto'
+    ],
+    preparo: [
+      'Aqueça o azeite e refogue a cebola até ficar transparente.',
+      'Adicione as pimentinhas-de-cheiro e refogue por mais alguns minutos. Acrescente o alho e mexa rapidamente para não queimar.',
+      'Adicione a carne de caranguejo e misture bem.',
+      'Ajuste o sal e cozinhe por 5 a 10 minutos.',
+      'Finalize com o cheiro-verde e sirva.'
+    ]
+  },
+  {
+    id: 'arroz-de-caranguejo-leite-de-coco',
+    titulo: 'Arroz de Caranguejo no Leite de Coco',
+    produto: 'caranguejo',
+    foto: 'midia/arroz-de-caranguejo-leite-de-coco.jpg',
+    ficha: 'midia/arroz-de-caranguejo-leite-de-coco-ficha.jpg',
+    descricao: 'Caranguejo Society',
+    ingredientes: [
+      '1 kg de carne de caranguejo',
+      '200 g de arroz cru (aprox. 1 xícara de chá)',
+      '500 ml de leite de coco',
+      '150 ml de azeite',
+      '1 cebola grande picada',
+      '4 pimentinhas-de-cheiro picadas',
+      '2 dentes de alho picados',
+      'Sal a gosto',
+      'Cheiro-verde a gosto'
+    ],
+    preparo: [
+      { grupo: 'Preparo do caranguejo', itens: [
+        'Aqueça o azeite e refogue a cebola até ficar transparente.',
+        'Acrescente as pimentinhas-de-cheiro e, em seguida, o alho.',
+        'Adicione a carne de caranguejo, ajuste o sal e refogue por 5 a 10 minutos.',
+        'Acrescente 250 ml de leite de coco, deixe apurar por alguns minutos e reserve.'
+      ] },
+      { grupo: 'Preparo do arroz', itens: [
+        'Prepare o arroz utilizando menos água do que de costume.',
+        'Quando a água estiver quase secando, acrescente os 250 ml restantes de leite de coco e finalize o cozimento, mantendo o arroz úmido e cremoso.'
+      ] },
+      { grupo: 'Finalização', itens: [
+        'Misture delicadamente o caranguejo refogado ao arroz e finalize com cheiro-verde a gosto.'
+      ] }
+    ],
+    dica: 'A maior proporção de caranguejo valoriza o sabor. Caso queira, acrescente mais arroz de acordo com sua preferência.'
   }
 ];
 
@@ -391,6 +450,6 @@ window.PRODUTOS = {
   bacalhau: 'Bacalhau',
   salmao: 'Salmão',
   peixes: 'Peixes',
-  caranguejo: 'Caranguejo e Siri',
+  caranguejo: 'Caranguejo',
   mexilhao: 'Mexilhão'
 };

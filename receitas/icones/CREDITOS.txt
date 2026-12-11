@@ -1,6 +1,7 @@
 Ícones dos produtos: fotos da própria Casa do Camarão (pasta images/landing),
 recortadas em quadrado de 192 x 192 px. A página mostra cada uma em círculo.
-"todas.jpg" é o logo da loja; "frutos-do-mar.jpg" é um recorte da foto da paella.
+"todas.jpg" é o logo da loja; "frutos-do-mar.jpg" e "caranguejo.jpg" são recortes
+das fotos dos pratos (paella e carne de caranguejo).
 
 Para um produto novo, salve aqui uma foto quadrada (.jpg) com o mesmo nome da
 chave do produto em receitas.js (ex.: lula.jpg para a chave "lula").
