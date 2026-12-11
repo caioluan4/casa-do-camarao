@@ -3,6 +3,8 @@
 // Para cadastrar uma receita, copie o MODELO abaixo para dentro da lista
 // RECEITAS (entre os colchetes), tire as barras de comentário e preencha.
 // Fotos e vídeos vão na pasta receitas/midia/.
+// Depois de cadastrar, rode: python3 receitas/gerar-compartilhamento.py
+// (cria o link de compartilhar de cada receita, com foto e título na prévia do WhatsApp).
 //
 // MODELO:
 // {

@@ -6,6 +6,17 @@
 <title>Receitas — Casa do Camarão</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c1c1c">
+<meta name="description" content="Receitas de frutos do mar da Casa do Camarão, com ingredientes e modo de preparo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Casa do Camarão">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Receitas da Casa do Camarão">
+<meta property="og:description" content="Receitas de frutos do mar para fazer em casa, com ingredientes e modo de preparo.">
+<meta property="og:url" content="https://casadocamaraoam1.com.br/receitas/">
+<meta property="og:image" content="https://casadocamaraoam1.com.br/receitas/midia/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/links/favicon.ico" sizes="any">
 <link rel="icon" href="../images/links/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../images/links/apple-touch-icon.png">
@@ -277,8 +288,10 @@
   }
 
   // ---------- QR code: conta a leitura e limpa o endereço ----------
-  if (/[?&]qr(=|&|$)/.test(location.search)) {
-    evento('receitas-qr');
+  // Link compartilhado (/receitas/<id>/ leva para /receitas/?de=link#<id>): conta a abertura.
+  if (/[?&]qr(=|&|$)/.test(location.search)) evento('receitas-qr');
+  if (/[?&]de=link(&|$)/.test(location.search)) evento('receitas-link-aberto');
+  if (location.search) {
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
   }
 
@@ -520,8 +533,7 @@
 
       var salvar = el('a', { classe: 'btn btn-claro', href: r.ficha, download: 'Receita ' + r.titulo + ' - Casa do Camarão.jpg', texto: 'Salvar receita' });
       salvar.addEventListener('click', function () { evento('receitas-salvar/' + r.id); });
-      var acoes = el('div', { classe: 'acoes' }, [whats, catalogo, salvar]);
-      prepararCompartilhar(r, acoes, salvar);
+      var acoes = el('div', { classe: 'acoes' }, [whats, catalogo, botaoCompartilhar(r), salvar]);
 
       var texto = el('details', { classe: 'versao-texto' }, [
         el('summary', { texto: 'Ver receita em texto' }),
@@ -543,26 +555,43 @@
       }
       if (dica) box.appendChild(dica);
       if (autor) box.appendChild(autor);
-      box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo]));
+      box.appendChild(el('div', { classe: 'comprar' }, [whats, catalogo, botaoCompartilhar(r)]));
     }
     document.title = r.titulo + ' — Receitas — Casa do Camarão';
     evento('receitas-ver/' + r.id);
   }
 
-  // "Enviar para alguém": compartilha a arte (WhatsApp etc.) nos celulares que permitem.
-  // A imagem é baixada antes, porque o celular só deixa compartilhar logo após o toque.
-  function prepararCompartilhar(r, acoes, salvar) {
-    if (!navigator.canShare || !window.File || !window.fetch) return;
-    fetch(r.ficha).then(function (res) { return res.blob(); }).then(function (blob) {
-      var arquivo = new File([blob], 'Receita ' + r.titulo + ' - Casa do Camarão.jpg', { type: blob.type || 'image/jpeg' });
-      if (!navigator.canShare({ files: [arquivo] })) return;
-      var enviar = el('button', { type: 'button', classe: 'btn btn-claro', texto: 'Enviar para alguém' });
-      enviar.addEventListener('click', function () {
-        evento('receitas-enviar/' + r.id);
-        navigator.share({ files: [arquivo], title: r.titulo, text: 'Receita de ' + r.titulo + ' — Casa do Camarão' }).catch(function () {});
-      });
-      if (salvar.parentNode === acoes) acoes.insertBefore(enviar, salvar.nextSibling);
-    }).catch(function () {});
+  // "Compartilhar": manda o link da receita (o WhatsApp mostra foto e título).
+  // Quem abre o link cai no cadastro antes de ver a receita.
+  // No celular abre a lista de apps (WhatsApp, Instagram...); no computador copia o link.
+  function linkDaReceita(r) {
+    var base = location.protocol === 'file:' ? location.href.split(/[?#]/)[0].replace(/[^/]*$/, '') : location.origin + '/receitas/';
+    return base + r.id + '/';
+  }
+  function botaoCompartilhar(r) {
+    var botao = el('button', { type: 'button', classe: 'btn btn-claro btn-compartilhar', texto: 'Compartilhar' });
+    botao.addEventListener('click', function () {
+      evento('receitas-compartilhar/' + r.id);
+      var link = linkDaReceita(r);
+      var texto = 'Olha essa receita de ' + r.titulo + ' da Casa do Camarão:';
+      if (navigator.share) {
+        navigator.share({ title: r.titulo, text: texto, url: link }).catch(function () {});
+        return;
+      }
+      function avisar(msg) {
+        botao.textContent = msg;
+        setTimeout(function () { botao.textContent = 'Compartilhar'; }, 2500);
+      }
+      function abrirWhats() {
+        window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + link), '_blank', 'noopener');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { avisar('Link copiado!'); }, abrirWhats);
+      } else {
+        abrirWhats();
+      }
+    });
+    return botao;
   }
 
   // ---------- navegação ----------
